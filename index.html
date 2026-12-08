@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampusFlow | Service Requests</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><div class="brandmark">C</div><div><b>CampusFlow</b><small>Service desk</small></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <button class="nav active" data-view="overview">▦ <span>Overview</span></button>
+  <button class="nav" data-view="new">＋ <span>New request</span></button>
+  <button class="nav" data-view="requests">▤ <span>My requests</span></button>
+  <div class="nav-label">STAFF DEMO</div>
+  <button class="nav" data-view="review">◷ <span>Review queue</span></button>
+  <button class="nav" data-view="reports">▥ <span>Insights</span></button>
+  <div class="sidebar-bottom"><div class="avatar">SL</div><div><b>Selam Lulu</b><small>Demo requester</small></div><button class="dots" title="Demo profile">···</button></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><span class="eyebrow">UNIVERSITY SERVICES</span><h1 id="pageTitle">Overview</h1></div><div class="top-actions"><span class="demo-pill">Prototype demo</span><button class="outline" id="resetBtn">Reset demo</button></div></header>
+<section id="view-overview" class="view">
+  <div class="welcome"><div><span class="eyebrow light">YOUR CAMPUS, SIMPLIFIED</span><h2>Good morning, Selam <span>✦</span></h2><p>Submit a service request and follow its progress without visiting the office.</p></div><button class="btn lightbtn" data-goto="new">＋ Create request</button></div>
+  <div class="stat-grid">
+    <article class="stat"><span class="stat-icon teal">▤</span><small>My requests</small><strong id="statTotal">3</strong><em>All time</em></article>
+    <article class="stat"><span class="stat-icon amber">◷</span><small>Awaiting review</small><strong id="statPending">1</strong><em>Needs attention</em></article>
+    <article class="stat"><span class="stat-icon blue">⚙</span><small>In progress</small><strong id="statProgress">1</strong><em>Being handled</em></article>
+    <article class="stat"><span class="stat-icon green">✓</span><small>Completed</small><strong id="statDone">1</strong><em>Resolved</em></article>
+  </div>
+  <div class="section-head"><div><h3>Recent requests</h3><p>Keep track of your submitted services.</p></div><button class="textbtn" data-goto="requests">View all →</button></div>
+  <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>REQUEST</th><th>SERVICE</th><th>SUBMITTED</th><th>STATUS</th><th></th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
+  <div class="bottom-grid"><div class="panel help-panel"><div class="help-icon">?</div><div><b>Need help with a request?</b><p>Use the request reference when contacting the responsible office.</p></div><button class="textbtn" data-goto="requests">View requests →</button></div>
+  <div class="panel qr-panel"><div><span class="eyebrow">QUICK ACCESS</span><h3>Scan to get started</h3><p>A QR code can open this request portal from a campus noticeboard.</p></div><div class="fakeqr" aria-label="Decorative QR placeholder"><span>QR</span></div></div></div>
+</section>
+<section id="view-new" class="view hidden">
+  <div class="form-intro"><div class="eyebrow">REQUEST A SERVICE</div><h2>What do you need help with?</h2><p>Share a few details. The responsible office will review your request.</p></div>
+  <form id="requestForm" class="panel request-form">
+    <div class="form-step"><span>01</span><div><b>Service details</b><small>Choose the service and where it is needed.</small></div></div>
+    <div class="field-grid"><label>Service category<select id="category" required><option value="">Select a service</option><option>Network / Wi-Fi</option><option>Electrical maintenance</option><option>Computer maintenance</option><option>Other campus service</option></select></label>
+    <label>Building / location<input id="location" required placeholder="e.g. Computing Building, Room 204"></label></div>
+    <label>Request title<input id="title" required maxlength="100" placeholder="Briefly describe the issue"></label>
+    <label>Details<textarea id="details" required rows="4" maxlength="1000" placeholder="Explain what you need and any useful details…"></textarea></label>
+    <div class="field-grid"><label>Urgency<select id="urgency"><option>Normal</option><option>High</option><option>Low</option></select><small class="hint">Urgency does not replace emergency procedures.</small></label>
+    <label>Preferred contact<input id="contact" placeholder="University email or extension (optional)"></label></div>
+    <div class="form-note">🔒 This is a demonstration. Do not enter real personal or confidential information.</div>
+    <div class="form-actions"><button type="button" class="outline" data-goto="overview">Cancel</button><button class="btn" type="submit">Submit request <span>→</span></button></div>
+  </form>
+</section>
+<section id="view-requests" class="view hidden">
+  <div class="section-head"><div><h3>My requests</h3><p>View the status and history of your submissions.</p></div><button class="btn" data-goto="new">＋ New request</button></div>
+  <div class="filterbar"><input id="searchInput" placeholder="Search by reference or service…"><select id="statusFilter"><option value="">All statuses</option><option>Submitted</option><option>Under Review</option><option>Needs Information</option><option>Approved</option><option>Assigned</option><option>In Progress</option><option>Completed</option><option>Rejected</option></select></div>
+  <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>REFERENCE</th><th>SERVICE</th><th>LOCATION</th><th>DATE</th><th>STATUS</th><th></th></tr></thead><tbody id="allRows"></tbody></table></div></div>
+  <div id="emptyState" class="empty hidden">No requests match your search.</div>
+</section>
+<section id="view-review" class="view hidden">
+  <div class="welcome staff-welcome"><div><span class="eyebrow light">STAFF WORKSPACE</span><h2>Review queue</h2><p>Demo view for authorized office reviewers. Actions update the sample request data.</p></div><span class="demo-pill">Demo role</span></div>
+  <div class="stat-grid"><article class="stat"><small>Awaiting review</small><strong id="reviewCount">1</strong><em>In this demo</em></article><article class="stat"><small>Needs information</small><strong id="infoCount">0</strong><em>Requester follow-up</em></article><article class="stat"><small>In progress</small><strong id="workCount">1</strong><em>Assigned work</em></article><article class="stat"><small>Completed</small><strong id="completeCount">1</strong><em>Closed requests</em></article></div>
+  <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>REFERENCE</th><th>REQUESTER</th><th>SERVICE</th><th>STATUS</th><th>DEMO ACTION</th></tr></thead><tbody id="reviewRows"></tbody></table></div></div>
+  <p class="hint">In a real system, reviewer access and decisions must be authorized and recorded server-side. This browser-only prototype does not provide security or persistence.</p>
+</section>
+<section id="view-reports" class="view hidden">
+  <div class="section-head"><div><h3>Service insights</h3><p>Illustrative summary based on the current demo records.</p></div><span class="demo-pill">Sample data</span></div>
+  <div class="panel report-panel"><h3>Requests by status</h3><div id="bars"></div></div>
+  <div class="panel note-panel"><b>What this could help the university understand</b><p>Request volume by service, time to first review, unresolved work, and completion time. Reports should use aggregated data and follow university data-access rules.</p></div>
+</section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<div class="modal hidden" id="detailModal"><div class="modal-card"><button class="modal-close" id="closeModal">×</button><div id="modalContent"></div></div></div>
+<script src="app.js"></script>
+</body></html>
